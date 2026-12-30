@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.coverage
+/var/
+*.sqlite3*
+.env
+.env.*
+/.aws/
