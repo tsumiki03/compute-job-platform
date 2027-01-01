@@ -1,3 +1,5 @@
+"""CSV の値に JSON で指定した倍率を掛け、計算結果と集計を別々に出力する例。"""
+
 import csv
 import json
 from pathlib import Path

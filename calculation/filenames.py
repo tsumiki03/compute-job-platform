@@ -1,7 +1,10 @@
+"""入出力に共通のファイル名規約を検証する。"""
+
 import unicodedata
 
 
 def filename_error(name: str) -> str | None:
+    """名前を変更せず、最初に見つかった違反の理由を返す。適合時は None を返す。"""
     if not name or name in {".", ".."}:
         return "空または予約された名前"
     if "/" in name or "\\" in name:

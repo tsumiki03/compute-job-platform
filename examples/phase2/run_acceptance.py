@@ -1,3 +1,5 @@
+"""本人確認用の計算例を実行し、期待値との一致を計算の成否と分けて報告する。"""
+
 import json
 import shutil
 import tempfile
@@ -33,6 +35,18 @@ CASES = [
 
 
 def check_case(folder, program, config, reason, expected):
+    """1 ケースの診断を表示し、結果を保存して期待値と照合する。
+
+    Args:
+        folder: このケース用に新規作成する保存先。
+        program: 計算プログラムの拡張子を除いた名前。
+        config: 倍率を指定する JSON ファイルの拡張子を除いた名前。
+        reason: 期待する失敗理由。成功を期待する場合は None。
+        expected: 出力名ごとの期待内容。集計 JSON は解析後の値で比較する。
+
+    Returns:
+        計算状態、ログ、取得結果がケースの期待条件を満たせば True。
+    """
     folder.mkdir()
     print(f"\n{folder.name} {program} ({config})  確認先 {folder}")
     with (
@@ -93,6 +107,7 @@ def check_case(folder, program, config, reason, expected):
 
 
 def main():
+    """実行ごとに保存先を分け、全ケースが期待どおりなら終了コード 0、それ以外は 1 を返す。"""
     base = HERE.parents[1] / "var/acceptance"
     base.mkdir(parents=True, exist_ok=True)
     root = Path(tempfile.mkdtemp(dir=base))

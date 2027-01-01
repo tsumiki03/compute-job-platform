@@ -1,3 +1,5 @@
+"""ログ保持の境界条件と実際の子プロセスとの連携を検証する。"""
+
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,7 +11,10 @@ from calculation.types import Failure, Result
 
 
 class Process(TestCase):
+    """ログの保持内容と起動時の環境を確認する。"""
+
     def test_boundary(self):
+        """保持上限の前後で省略フラグと保持するバイト列を照合する。"""
         for n in (262143, 262144, 262145):
             data = bytes(range(251)) * 1045
             data = data[:n]
@@ -21,6 +26,7 @@ class Process(TestCase):
             )
 
     def test_decode(self):
+        """連続した文字の復元と、省略による分断や不正バイトの置換を区別する。"""
         prefix = b"a" * 131071
         data = prefix + "字".encode()
         self.assertEqual(drain(BytesIO(data)).text_parts(), (data.decode(),))
@@ -30,6 +36,7 @@ class Process(TestCase):
 
     @patch.dict("os.environ", {"FAKE_TOKEN": "test-only"})
     def test_parallel(self):
+        """親の架空の認証情報を渡さず、大量の両ログを取得して指定コードで終了できる。"""
         with TemporaryDirectory() as root:
             Path(root, "main.py").write_text("""
 import os, sys
